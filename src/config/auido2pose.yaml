@@ -1,0 +1,26 @@
+# Audio to Pose configuration
+# Model configuration for audio-driven head pose generation
+
+model:
+  name: audio2pose
+  audio_encoder:
+    input_dim: 768
+    hidden_dim: 256
+    output_dim: 6  # 3 rotation + 3 translation
+  pose_decoder:
+    input_dim: 256
+    hidden_dim: 128
+    output_dim: 6
+  use_indic: true
+
+training:
+  batch_size: 16
+  learning_rate: 0.0001
+  num_epochs: 200
+  weight_decay: 0.0001
+
+data:
+  sample_rate: 16000
+  fps: 25
+  audio_window: 16000  # 1 second window
+  pose_dim: 6

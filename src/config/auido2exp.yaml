@@ -1,0 +1,26 @@
+# Audio to Expression configuration
+# Model configuration for audio-driven facial expression generation
+
+model:
+  name: audio2exp
+  audio_encoder:
+    input_dim: 768
+    hidden_dim: 256
+    output_dim: 64  # Expression coefficients
+  expression_decoder:
+    input_dim: 256
+    hidden_dim: 128
+    output_dim: 64
+  use_indic: true
+
+training:
+  batch_size: 16
+  learning_rate: 0.0001
+  num_epochs: 300
+  weight_decay: 0.0001
+
+data:
+  sample_rate: 16000
+  fps: 25
+  audio_window: 16000
+  exp_dim: 64

@@ -1,0 +1,31 @@
+# Face Render configuration
+# Model configuration for face rendering / animation
+
+model:
+  name: facerender
+  generator:
+    input_dim: 256
+    num_channels: 64
+    max_features: 512
+    num_down_blocks: 2
+    num_bottleneck_blocks: 6
+    estimate_occlusion_map: true
+  discriminator:
+    num_channels: 32
+    max_features: 512
+    num_blocks: 4
+
+rendering:
+  image_size: 256
+  output_video_fps: 25
+  use_ref_video: false
+  still_mode: false
+  preprocess: crop
+
+training:
+  batch_size: 4
+  learning_rate: 0.00002
+  num_epochs: 150
+  lambda_perceptual: 10.0
+  lambda_equivariance: 10.0
+  lambda_keypoint: 10.0
